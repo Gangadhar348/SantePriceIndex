@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sante Price Index</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_prices">Prices</string>
+    <string name="nav_calc">Calc</string>
+    <string name="nav_trends">Trends</string>
+    <string name="nav_learn">Learn</string>
+</resources>

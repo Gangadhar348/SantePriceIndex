@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home"   android:title="Home"   android:icon="@drawable/ic_home" />
+    <item android:id="@+id/nav_prices" android:title="Prices" android:icon="@drawable/ic_chart" />
+    <item android:id="@+id/nav_calc"   android:title="Calc"   android:icon="@drawable/ic_calc" />
+    <item android:id="@+id/nav_trends" android:title="Trends" android:icon="@drawable/ic_trend" />
+    <item android:id="@+id/nav_learn"  android:title="Learn"  android:icon="@drawable/ic_learn" />
+</menu>

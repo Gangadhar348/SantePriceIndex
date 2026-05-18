@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Bar -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:background="@color/surface" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🧮 Profit Calculator" android:textSize="18sp" android:textStyle="bold"
+                android:textColor="@color/text"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Wholesale Input -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Wholesale / Mandi Cost (₹/kg)"
+                android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="7dp"/>
+            <EditText android:id="@+id/etWholesale"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="e.g. 18" android:inputType="numberDecimal"
+                android:background="@drawable/bg_input" android:padding="15dp"
+                android:textSize="20sp" android:textStyle="bold"
+                android:textColor="@color/text" android:textColorHint="@color/text_tertiary"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Transport Input -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Transport Cost (₹/kg)"
+                android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="7dp"/>
+            <EditText android:id="@+id/etTransport"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="e.g. 3.50" android:inputType="numberDecimal"
+                android:background="@drawable/bg_input" android:padding="15dp"
+                android:textSize="20sp" android:textStyle="bold"
+                android:textColor="@color/text" android:textColorHint="@color/text_tertiary"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Waste SeekBar -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="7dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Waste Allowance %" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvWasteVal"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="10%" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/amber"/>
+            </LinearLayout>
+            <SeekBar android:id="@+id/seekWaste"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:max="30" android:progress="10"
+                android:progressTint="@color/amber" android:thumbTint="@color/amber"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Margin SeekBar -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="7dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Desired Profit Margin %" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvMarginVal"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="20%" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green"/>
+            </LinearLayout>
+            <SeekBar android:id="@+id/seekMargin"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:max="60" android:min="5" android:progress="20"
+                android:progressTint="@color/green" android:thumbTint="@color/green"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Result Cards -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="10dp">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:background="@drawable/bg_card" android:padding="16dp"
+                    android:layout_marginEnd="5dp">
+                    <TextView android:id="@+id/tvAdjusted" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="₹0"
+                        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/text"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Adjusted Cost/kg" android:textSize="12sp" android:textColor="@color/text_secondary"
+                        android:layout_marginTop="3dp"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:background="@color/amber" android:padding="16dp"
+                    android:layout_marginStart="5dp">
+                    <TextView android:id="@+id/tvRRP" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="₹0"
+                        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/bg"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Sell at (RRP)" android:textSize="12sp" android:textColor="@color/bg"
+                        android:alpha="0.6" android:layout_marginTop="3dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Profit Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp"
+                android:layout_marginBottom="10dp">
+                <TextView android:id="@+id/tvProfit"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Enter costs above" android:textSize="22sp" android:textStyle="bold"
+                    android:textColor="@color/text_secondary"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Net Profit per kg sold" android:textSize="12sp"
+                    android:textColor="@color/text_secondary" android:layout_marginTop="3dp"/>
+                <ProgressBar android:id="@+id/profitBar"
+                    android:layout_width="match_parent" android:layout_height="6dp"
+                    android:layout_marginTop="12dp"
+                    android:progress="0" android:max="100"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:progressTint="@color/green"
+                    android:progressBackgroundTint="@color/surface3"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

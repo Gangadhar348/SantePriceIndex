@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- Top Bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:background="@color/surface"
+        android:padding="14dp" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="📊 Mandi Prices" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="LIVE" android:textSize="10sp" android:textStyle="bold"
+            android:textColor="#fff" android:background="@drawable/bg_live_badge"
+            android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="3dp" android:paddingBottom="3dp"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Search vegetables..."
+            android:inputType="text"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:textSize="15sp"
+            android:textColor="@color/text"
+            android:textColorHint="@color/text_tertiary"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip android:id="@+id/chipAll"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="All" style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:textColor="@color/chip_text_selector"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipStrokeColor="@color/border" app:chipStrokeWidth="0.5dp"/>
+
+            <com.google.android.material.chip.Chip android:id="@+id/chipRising"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="↑ Rising" style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:textColor="@color/chip_text_selector"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipStrokeColor="@color/border" app:chipStrokeWidth="0.5dp"/>
+
+            <com.google.android.material.chip.Chip android:id="@+id/chipFalling"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="↓ Falling" style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:textColor="@color/chip_text_selector"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipStrokeColor="@color/border" app:chipStrokeWidth="0.5dp"/>
+
+            <com.google.android.material.chip.Chip android:id="@+id/chipStable"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="= Stable" style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:textColor="@color/chip_text_selector"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipStrokeColor="@color/border" app:chipStrokeWidth="0.5dp"/>
+        </com.google.android.material.chip.ChipGroup>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerMandi"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>
